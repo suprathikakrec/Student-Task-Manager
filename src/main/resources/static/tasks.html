@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — My Tasks</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+    <!-- Navy Top Navigation Bar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="logo-lockup">
+                <span class="logo-mark" aria-hidden="true">TF</span>
+                <span class="logo-text">TaskFlow</span>
+            </div>
+            <div class="user-bar">
+                <span id="welcomeText" class="welcome-text">Hi, Student</span>
+                <span class="bar-sep" aria-hidden="true">|</span>
+                <button id="logoutBtn" type="button" class="logout-link">Log out</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- Three Summary Cards: Total, Pending, Done -->
+        <section class="summary-grid" aria-label="Task Summary">
+            <article class="summary-card accent-navy">
+                <span class="summary-label">Total</span>
+                <strong id="totalCount" class="summary-value">0</strong>
+            </article>
+            <article class="summary-card accent-orange">
+                <span class="summary-label">Pending</span>
+                <strong id="pendingCount" class="summary-value">0</strong>
+            </article>
+            <article class="summary-card accent-navy">
+                <span class="summary-label">Done</span>
+                <strong id="doneCount" class="summary-value">0</strong>
+            </article>
+        </section>
+
+        <!-- Feedback Banner -->
+        <div id="dashboardMessage" class="alert-banner hidden" role="status"></div>
+
+        <!-- "Add a new task" White Card -->
+        <section class="card add-task-card">
+            <h2 class="section-title">Add a new task</h2>
+            <form id="addTaskForm" class="add-task-form">
+                <div class="field-group">
+                    <label for="taskTitle">Title</label>
+                    <input id="taskTitle" type="text" placeholder="e.g., DBMS ER Diagram Lab" required>
+                </div>
+                <div class="field-group">
+                    <label for="taskSubject">Subject</label>
+                    <input id="taskSubject" type="text" placeholder="e.g., Computer Science" required>
+                </div>
+                <div class="field-group">
+                    <label for="taskDueDate">Due date</label>
+                    <input id="taskDueDate" type="date" required>
+                </div>
+                <div class="field-group">
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority">
+                        <option value="High">High</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="taskType">Category</label>
+                    <select id="taskType">
+                        <option value="Study" selected>Study</option>
+                        <option value="Personal">Personal</option>
+                    </select>
+                </div>
+                <div class="field-group submit-group">
+                    <button type="submit" class="btn btn-orange">Add task</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Search + Status Filter + Priority Filter -->
+        <section class="toolbar" aria-label="Filter Tasks">
+            <div class="search-wrap">
+                <input id="searchInput" type="search" placeholder="Search by title or subject...">
+            </div>
+            <div class="filter-group">
+                <select id="statusFilter" aria-label="Filter by status">
+                    <option value="All">Status: All</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Done">Done</option>
+                </select>
+                <select id="priorityFilter" aria-label="Filter by priority">
+                    <option value="All">Priority: All</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Task List Container -->
+        <section id="taskList" class="task-list" aria-live="polite"></section>
+    </main>
+
+    <!-- Edit Task Modal -->
+    <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="editModalTitle" class="section-title">Edit task</h2>
+                <button id="closeModalBtn" type="button" class="icon-btn" aria-label="Close modal">&times;</button>
+            </div>
+            <form id="editTaskForm" class="modal-form">
+                <input id="editTaskId" type="hidden">
+                <input id="editTaskDone" type="hidden">
+                <div class="field-group">
+                    <label for="editTitle">Title</label>
+                    <input id="editTitle" type="text" required>
+                </div>
+                <div class="field-group">
+                    <label for="editSubject">Subject</label>
+                    <input id="editSubject" type="text" required>
+                </div>
+                <div class="modal-row">
+                    <div class="field-group">
+                        <label for="editDueDate">Due date</label>
+                        <input id="editDueDate" type="date" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="editPriority">Priority</label>
+                        <select id="editPriority">
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="editType">Category</label>
+                        <select id="editType">
+                            <option value="Study">Study</option>
+                            <option value="Personal">Personal</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="cancelEditBtn" type="button" class="btn btn-outline">Cancel</button>
+                    <button type="submit" class="btn btn-orange">Save changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/tasks.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — Student Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+    <!-- Split-screen container: Left navy branding panel, Right white auth form -->
+    <main class="split-layout">
+        <!-- Left Half: Navy Panel -->
+        <section class="brand-panel">
+            <div class="brand-content">
+                <div class="logo-lockup">
+                    <span class="logo-mark" aria-hidden="true">TF</span>
+                    <span class="logo-text">TaskFlow</span>
+                </div>
+                <!-- Small orange accent line under the logo -->
+                <div class="orange-divider"></div>
+                <p class="brand-tagline">Plan assignments, exams and projects in one place.</p>
+            </div>
+        </section>
+
+        <!-- Right Half: White Form Panel -->
+        <section class="form-panel">
+            <div class="auth-card">
+                <h1 id="authHeading" class="auth-heading">Welcome back</h1>
+                <p id="authSubheading" class="auth-subheading">Sign in to view and organize your college tasks.</p>
+
+                <!-- Feedback banner (uses navy/orange palette only) -->
+                <div id="authMessage" class="alert-banner hidden" role="alert"></div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form" novalidate>
+                    <div class="field-group">
+                        <label for="loginEmail">Email</label>
+                        <input id="loginEmail" type="email" placeholder="student@college.edu" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="loginPassword">Password</label>
+                        <input id="loginPassword" type="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-orange btn-full">Log in</button>
+                </form>
+
+                <!-- Register Form (hidden until toggled) -->
+                <form id="registerForm" class="auth-form hidden" novalidate>
+                    <div class="field-group">
+                        <label for="registerName">Full Name</label>
+                        <input id="registerName" type="text" placeholder="e.g., Ananya Sharma" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="registerEmail">Email</label>
+                        <input id="registerEmail" type="email" placeholder="student@college.edu" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="registerPassword">Password</label>
+                        <input id="registerPassword" type="password" placeholder="At least 6 characters" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-orange btn-full">Create account</button>
+                </form>
+
+                <!-- Toggle link between Login and Register -->
+                <div class="auth-switch">
+                    <span id="switchPrompt">New student?</span>
+                    <button id="switchModeBtn" type="button" class="link-btn">Create an account</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

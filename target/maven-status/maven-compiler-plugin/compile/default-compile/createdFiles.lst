@@ -1,0 +1,13 @@
+com\taskflow\dao\StudentDAO.class
+com\taskflow\controller\TaskController.class
+com\taskflow\dao\TaskDAO.class
+com\taskflow\TaskFlowApplication.class
+com\taskflow\service\TaskServiceImpl.class
+com\taskflow\model\Task.class
+com\taskflow\model\StudyTask.class
+com\taskflow\controller\TaskController$TaskRequest.class
+com\taskflow\model\PersonalTask.class
+com\taskflow\model\Student.class
+com\taskflow\util\PasswordUtil.class
+com\taskflow\service\TaskService.class
+com\taskflow\controller\AuthController.class
